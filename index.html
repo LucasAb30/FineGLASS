@@ -8,13 +8,30 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232563eb'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' font-family='Arial' font-weight='700' fill='white'%3EF%3C/text%3E%3C/svg%3E" />
   <title>FineGLASS — Control Patrimonial</title>
-  <link rel="stylesheet" href="./assets/app.css" />
-  <link rel="stylesheet" href="./assets/refinements.css" />
-  <script src="./assets/react.production.min.js"></script>
-  <script src="./assets/react-dom.production.min.js"></script>
-  <script src="./assets/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'apple-glass': '0 10px 34px -8px rgba(15, 23, 42, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.9)',
+            'apple-glass-dark': '0 14px 40px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
+            'apple-glow': '0 10px 28px -6px rgba(10, 132, 255, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.35)',
+          }
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <style>
     :root {
       --spotlight-color: rgba(255, 255, 255, 0.72);
@@ -23,7 +40,7 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     .dark {
-      --spotlight-color: rgba(125, 211, 252, 0.16);
+      --spotlight-color: rgba(125, 211, 252, 0.15);
       --border-glow: rgba(129, 140, 248, 0.38);
     }
 
@@ -35,21 +52,24 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    .apple-surface {
-      position: relative;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.58) 100%);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 10px 34px -8px rgba(15, 23, 42, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
-    nav.fixed.apple-surface {
-      position: fixed;
-      left: 0.75rem;
-      right: 0.75rem;
-      width: auto;
+    .privacy-blur {
+      filter: blur(7px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+
+    .apple-surface {
+      position: relative;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.62) 100%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 34px -8px rgba(15, 23, 42, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.94);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .apple-surface::before {
@@ -74,18 +94,18 @@
       }
       .apple-surface:hover {
         border-color: var(--border-glow);
-        box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.13), inset 0 1px 0 0 rgba(255, 255, 255, 1);
+        box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 1);
       }
       .dark .apple-surface:hover {
         border-color: var(--border-glow);
-        box-shadow: 0 18px 46px -10px rgba(0, 0, 0, 0.68), 0 0 24px -6px rgba(99, 102, 241, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+        box-shadow: 0 18px 46px -10px rgba(0, 0, 0, 0.68), 0 0 24px -6px rgba(99, 102, 241, 0.24), inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
       }
     }
 
     .dark .apple-surface {
-      background: linear-gradient(155deg, rgba(30, 41, 59, 0.68) 0%, rgba(15, 23, 42, 0.6) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+      background: linear-gradient(155deg, rgba(24, 34, 52, 0.72) 0%, rgba(12, 19, 34, 0.64) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.58), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
     }
 
     .apple-surface > * {
@@ -96,11 +116,11 @@
     .apple-pill {
       position: relative;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.62);
+      background: rgba(255, 255, 255, 0.66);
       backdrop-filter: blur(18px) saturate(165%);
       -webkit-backdrop-filter: blur(18px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.88);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
     }
 
@@ -123,15 +143,15 @@
         opacity: 1;
       }
       .apple-pill:hover {
-        background: rgba(255, 255, 255, 0.86);
+        background: rgba(255, 255, 255, 0.88);
         border-color: rgba(10, 132, 255, 0.45);
-        box-shadow: 0 8px 22px -6px rgba(10, 132, 255, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 1);
+        box-shadow: 0 8px 22px -6px rgba(10, 132, 255, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 1);
         transform: translateY(-1px);
       }
       .dark .apple-pill:hover {
-        background: rgba(51, 65, 85, 0.68);
-        border-color: rgba(129, 140, 248, 0.48);
-        box-shadow: 0 8px 26px -6px rgba(99, 102, 241, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+        background: rgba(45, 58, 82, 0.72);
+        border-color: rgba(129, 140, 248, 0.46);
+        box-shadow: 0 8px 26px -6px rgba(99, 102, 241, 0.32), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
       }
     }
 
@@ -140,9 +160,9 @@
     }
 
     .dark .apple-pill {
-      background: rgba(30, 41, 59, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+      background: rgba(26, 36, 56, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.11);
     }
 
     .apple-btn-primary {
@@ -150,7 +170,7 @@
       overflow: hidden;
       background: linear-gradient(180deg, #3b82f6 0%, #2563eb 55%, #4f46e5 100%);
       border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.48), inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.46), inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease;
     }
 
@@ -170,7 +190,7 @@
       }
       .apple-btn-primary:hover {
         filter: brightness(1.06);
-        box-shadow: 0 12px 30px -4px rgba(59, 130, 246, 0.62), inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+        box-shadow: 0 12px 30px -4px rgba(59, 130, 246, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
         transform: translateY(-1px);
       }
     }
@@ -180,25 +200,25 @@
     }
 
     .glass-input {
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(203, 213, 225, 0.78);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(203, 213, 225, 0.8);
       backdrop-filter: blur(12px);
       transition: all 0.2s ease;
     }
 
     .glass-input:focus {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       border-color: #3b82f6;
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
     }
 
     .dark .glass-input {
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(12, 19, 34, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .dark .glass-input:focus {
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(12, 19, 34, 0.96);
       border-color: #818cf8;
       box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22);
     }
@@ -216,7 +236,7 @@
       0%, 100% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(22px, -16px) scale(1.06); }
     }
-    .liquid-orb { animation: driftOrb 15s ease-in-out infinite; }
+    .liquid-orb { animation: driftOrb 16s ease-in-out infinite; }
   </style>
   <script>
     if ('serviceWorker' in navigator) {
@@ -239,11 +259,12 @@
     // =========================================================================
     const STORAGE_KEY = 'finanzas_claras_v1';
 
-    const DEFAULT_DASHBOARD_SECTIONS = ['kpis', 'charts', 'bottom'];
+    const DEFAULT_DASHBOARD_SECTIONS = ['kpis', 'accounts', 'charts', 'bottom'];
     const DEFAULT_KPI_ORDER = ['balance', 'income', 'expense', 'budget'];
 
     const SECTION_LABELS = {
       kpis: 'Tarjetas de Resumen (KPI)',
+      accounts: 'Saldos por Cuenta y Ritmo Diario',
       charts: 'Gráficos de Categoría y Flujo',
       bottom: 'Metas y Últimos Movimientos',
     };
@@ -264,6 +285,15 @@
       'Transferencia',
       'Cuenta Ahorro',
     ];
+
+    const ACCOUNT_ICONS = {
+      'Cuenta Corriente': '🏦',
+      'Tarjeta Débito': '💳',
+      'Tarjeta Crédito': '💎',
+      'Efectivo': '💵',
+      'Transferencia': '📲',
+      'Cuenta Ahorro': '🐷',
+    };
 
     const CATEGORY_COLORS = [
       '#10b981', '#3b82f6', '#f59e0b', '#f43f5e', '#8b5cf6',
@@ -292,6 +322,19 @@
     };
 
     const getCurrentMonthKey = () => getTodayLocal().slice(0, 7);
+
+    const shiftMonthKey = (monthKey, delta) => {
+      const [y, m] = monthKey.split('-').map(Number);
+      const date = new Date(y, m - 1 + delta, 1);
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    };
+
+    const formatMonthHuman = (monthKey) => {
+      const [y, m] = monthKey.split('-').map(Number);
+      const date = new Date(y, m - 1, 1);
+      const label = date.toLocaleDateString('es-CL', { month: 'long', year: 'numeric' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
+    };
 
     const formatDateHuman = (isoDate) => {
       if (!isoDate) return '';
@@ -326,9 +369,7 @@
 
     const generateDemoData = () => {
       const ym = getCurrentMonthKey();
-      const prevDate = new Date();
-      prevDate.setMonth(prevDate.getMonth() - 1);
-      const prevYm = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+      const prevYm = shiftMonthKey(ym, -1);
 
       return {
         transactions: [
@@ -361,7 +402,7 @@
     };
 
     // =========================================================================
-    // 2. FUNCIONES AVANZADAS (REGLAS, DUPLICADOS, PROYECCIÓN Y ATÍPICOS)
+    // 2. FUNCIONES DE INTELIGENCIA FINANCIERA (PACING, MOM, REGLAS, ATÍPICOS)
     // =========================================================================
     function matchAutoRule(description, rules) {
       if (!description || !Array.isArray(rules)) return null;
@@ -414,6 +455,31 @@
       return { avg, threshold, outliers };
     }
 
+    function calculateBudgetPacing(monthKey, globalBudget, currentExpense) {
+      const [y, m] = monthKey.split('-').map(Number);
+      const totalDays = new Date(y, m, 0).getDate();
+      const todayStr = getTodayLocal();
+      const currentYm = todayStr.slice(0, 7);
+
+      let remainingDays = totalDays;
+      if (monthKey === currentYm) {
+        const todayDay = Number(todayStr.split('-')[2]);
+        remainingDays = Math.max(1, totalDays - todayDay + 1);
+      } else if (monthKey < currentYm) {
+        remainingDays = 0;
+      }
+
+      const remainingBudget = globalBudget - currentExpense;
+      const safeDailySpend = remainingDays > 0 ? Math.max(0, remainingBudget / remainingDays) : 0;
+
+      return {
+        remainingBudget,
+        remainingDays,
+        safeDailySpend,
+        isOver: remainingBudget < 0,
+      };
+    }
+
     // =========================================================================
     // 3. HOOK DE BRILLO REACTIVO AL CURSOR (SPOTLIGHT APPLE)
     // =========================================================================
@@ -440,8 +506,9 @@
     // =========================================================================
     // 4. COMPONENTES DE VISUALIZACIÓN (GRÁFICOS SVG RESPONSIVOS)
     // =========================================================================
-    function DonutChart({ items, total, currency }) {
+    function DonutChart({ items, total, currency, privacyMode }) {
       const [hovered, setHovered] = useState(null);
+      const blurClass = privacyMode ? 'privacy-blur' : '';
 
       if (!items.length || total <= 0) {
         return (
@@ -497,11 +564,11 @@
               <span className="text-[10px] uppercase tracking-widest text-slate-400 font-bold truncate max-w-[110px]">
                 {activeItem ? activeItem.name : 'Total Gastos'}
               </span>
-              <span className="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">
+              <span className={`text-sm font-extrabold text-slate-900 dark:text-white mt-0.5 tabular-nums ${blurClass}`}>
                 {formatMoney(activeItem ? activeItem.amount : total, currency)}
               </span>
               {activeItem && (
-                <span className="text-[10px] font-bold text-blue-500 mt-0.5">
+                <span className="text-[10px] font-bold text-blue-500 mt-0.5 tabular-nums">
                   {((activeItem.amount / total) * 100).toFixed(1)}%
                 </span>
               )}
@@ -529,11 +596,11 @@
                     />
                     <span className="truncate font-semibold">{item.icon} {item.name}</span>
                   </div>
-                  <div className="flex items-center gap-2 flex-shrink-0 ml-2">
+                  <div className="flex items-center gap-2 flex-shrink-0 ml-2 tabular-nums">
                     <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-900/5 dark:bg-white/10 text-slate-500 dark:text-slate-300">
                       {pct}%
                     </span>
-                    <span className="font-bold">{formatMoney(item.amount, currency)}</span>
+                    <span className={`font-bold ${blurClass}`}>{formatMoney(item.amount, currency)}</span>
                   </div>
                 </div>
               );
@@ -543,7 +610,9 @@
       );
     }
 
-    function EvolutionBarChart({ transactions, monthKey, currency }) {
+    function EvolutionBarChart({ transactions, monthKey, currency, privacyMode }) {
+      const blurClass = privacyMode ? 'privacy-blur' : '';
+
       const dailyData = useMemo(() => {
         const [y, m] = monthKey.split('-').map(Number);
         const daysInMonth = new Date(y, m, 0).getDate();
@@ -589,10 +658,10 @@
               return (
                 <div key={d.day} className="flex-1 flex flex-col items-center group relative h-full justify-end">
                   {(d.income > 0 || d.expense > 0) && (
-                    <div className="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-14 z-20 apple-surface text-[11px] rounded-2xl px-2.5 py-1.5 whitespace-nowrap shadow-xl transition-all">
+                    <div className="opacity-0 group-hover:opacity-100 pointer-events-none absolute -top-14 z-20 apple-surface text-[11px] rounded-2xl px-2.5 py-1.5 whitespace-nowrap shadow-xl transition-all tabular-nums">
                       <div className="font-bold text-slate-700 dark:text-slate-200">Día {d.day}</div>
-                      {d.income > 0 && <div className="text-emerald-600 dark:text-emerald-400 font-semibold">+{formatMoney(d.income, currency)}</div>}
-                      {d.expense > 0 && <div className="text-rose-600 dark:text-rose-400 font-semibold">−{formatMoney(d.expense, currency)}</div>}
+                      {d.income > 0 && <div className={`text-emerald-600 dark:text-emerald-400 font-semibold ${blurClass}`}>+{formatMoney(d.income, currency)}</div>}
+                      {d.expense > 0 && <div className={`text-rose-600 dark:text-rose-400 font-semibold ${blurClass}`}>−{formatMoney(d.expense, currency)}</div>}
                     </div>
                   )}
                   <div className="w-full flex items-end justify-center gap-[1px] sm:gap-[2px] h-full z-10">
@@ -760,7 +829,6 @@
             style={{ paddingBottom: 'max(1rem, var(--safe-bottom))' }}
             className="apple-surface rounded-t-3xl sm:rounded-3xl w-full max-w-md max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden"
           >
-            {/* Indicador visual de hoja móvil */}
             <div className="sm:hidden flex justify-center pt-2.5 pb-0.5">
               <span className="w-10 h-1 rounded-full bg-slate-400/40" />
             </div>
@@ -822,7 +890,7 @@
                     placeholder="0"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className="w-full bg-transparent text-2xl font-extrabold outline-none placeholder:text-slate-300 dark:placeholder:text-slate-700"
+                    className="w-full bg-transparent text-2xl font-extrabold tabular-nums outline-none placeholder:text-slate-300 dark:placeholder:text-slate-700"
                   />
                 </div>
               </div>
@@ -937,8 +1005,10 @@
       categories,
       currentBalance,
       monthExpenses,
+      privacyMode,
       onToast,
     }) {
+      const blurClass = privacyMode ? 'privacy-blur' : '';
       const [keyword, setKeyword] = useState('');
       const [ruleCategoryId, setRuleCategoryId] = useState(categories[0]?.id || '');
       const [ruleTag, setRuleTag] = useState('');
@@ -1012,30 +1082,30 @@
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 tabular-nums">
               <div className="apple-pill p-4 rounded-2xl">
                 <div className="text-[11px] font-semibold text-slate-400">Gasto Fijo Mensual</div>
-                <div className="text-xl font-extrabold text-rose-500 mt-1">
+                <div className={`text-xl font-extrabold text-rose-500 mt-1 ${blurClass}`}>
                   −{formatMoney(projection.monthlyExpense, currency)}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-1">
+                <div className={`text-[11px] text-slate-400 mt-1 ${blurClass}`}>
                   Anualizado: {formatMoney(projection.annualExpense, currency)}
                 </div>
               </div>
 
               <div className="apple-pill p-4 rounded-2xl">
                 <div className="text-[11px] font-semibold text-slate-400">Ingreso Fijo Mensual</div>
-                <div className="text-xl font-extrabold text-emerald-500 mt-1">
+                <div className={`text-xl font-extrabold text-emerald-500 mt-1 ${blurClass}`}>
                   +{formatMoney(projection.monthlyIncome, currency)}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-1">
+                <div className={`text-[11px] text-slate-400 mt-1 ${blurClass}`}>
                   Neto fijo: {formatMoney(projection.monthlyNet, currency, true)}
                 </div>
               </div>
 
               <div className="apple-pill p-4 rounded-2xl">
                 <div className="text-[11px] font-semibold text-slate-400">Balance Actual + Neto Fijo</div>
-                <div className={`text-xl font-extrabold mt-1 ${projectedEndBalance >= 0 ? 'text-blue-600 dark:text-sky-400' : 'text-rose-500'}`}>
+                <div className={`text-xl font-extrabold mt-1 ${projectedEndBalance >= 0 ? 'text-blue-600 dark:text-sky-400' : 'text-rose-500'} ${blurClass}`}>
                   {formatMoney(projectedEndBalance, currency, true)}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1">Referencia sobre saldo actual</div>
@@ -1048,7 +1118,7 @@
               <div>
                 <h3 className="text-base font-extrabold">Detector de Gastos Atípicos</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Promedio del mes: <strong>{formatMoney(outliersInfo.avg, currency)}</strong> · Alerta (1.8x): <strong>{formatMoney(outliersInfo.threshold, currency)}</strong>
+                  Promedio del mes: <strong className={blurClass}>{formatMoney(outliersInfo.avg, currency)}</strong> · Alerta (1.8x): <strong className={blurClass}>{formatMoney(outliersInfo.threshold, currency)}</strong>
                 </p>
               </div>
               <span className="apple-pill px-3 py-1 rounded-full text-xs font-bold text-amber-600 dark:text-amber-300 self-start">
@@ -1070,7 +1140,7 @@
                           {cat ? `${cat.icon} ${cat.name}` : 'Gasto'} · {formatDateHuman(tx.date)}
                         </div>
                       </div>
-                      <span className="font-extrabold text-amber-600 dark:text-amber-400 flex-shrink-0">
+                      <span className={`font-extrabold text-amber-600 dark:text-amber-400 flex-shrink-0 tabular-nums ${blurClass}`}>
                         −{formatMoney(tx.amount, currency)}
                       </span>
                     </div>
@@ -1129,11 +1199,11 @@
                   <div key={goal.id} className="apple-pill p-4 rounded-2xl space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-extrabold text-sm truncate">{goal.name}</span>
-                      <span className="text-xs font-bold text-blue-600 dark:text-sky-400 flex-shrink-0">{pct}%</span>
+                      <span className="text-xs font-bold text-blue-600 dark:text-sky-400 flex-shrink-0 tabular-nums">{pct}%</span>
                     </div>
-                    <div className="flex flex-wrap justify-between gap-1 text-xs text-slate-500 dark:text-slate-400">
-                      <span>Acumulado: <strong className="text-slate-800 dark:text-slate-200">{formatMoney(goal.savedAmount, currency)}</strong></span>
-                      <span>Meta: {formatMoney(goal.targetAmount, currency)}</span>
+                    <div className="flex flex-wrap justify-between gap-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span>Acumulado: <strong className={`text-slate-800 dark:text-slate-200 ${blurClass}`}>{formatMoney(goal.savedAmount, currency)}</strong></span>
+                      <span className={blurClass}>Meta: {formatMoney(goal.targetAmount, currency)}</span>
                     </div>
                     <div className="w-full h-2 bg-slate-900/10 dark:bg-white/10 rounded-full overflow-hidden">
                       <div
@@ -1256,6 +1326,10 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
+            let loadedSections = parsed.dashboardSections?.length ? parsed.dashboardSections : DEFAULT_DASHBOARD_SECTIONS;
+            if (!loadedSections.includes('accounts')) {
+              loadedSections = ['kpis', 'accounts', ...loadedSections.filter((s) => s !== 'kpis')];
+            }
             return {
               transactions: parsed.transactions || [],
               categories: parsed.categories?.length ? parsed.categories : DEFAULT_CATEGORIES,
@@ -1265,7 +1339,8 @@
               globalBudget: parsed.globalBudget ?? 1000000,
               currency: parsed.currency || 'CLP',
               darkMode: parsed.darkMode ?? true,
-              dashboardSections: parsed.dashboardSections?.length ? parsed.dashboardSections : DEFAULT_DASHBOARD_SECTIONS,
+              privacyMode: parsed.privacyMode ?? false,
+              dashboardSections: loadedSections,
               hiddenSections: parsed.hiddenSections || [],
               kpiOrder: parsed.kpiOrder?.length ? parsed.kpiOrder : DEFAULT_KPI_ORDER,
             };
@@ -1283,6 +1358,7 @@
           globalBudget: 1100000,
           currency: 'CLP',
           darkMode: true,
+          privacyMode: false,
           dashboardSections: DEFAULT_DASHBOARD_SECTIONS,
           hiddenSections: [],
           kpiOrder: DEFAULT_KPI_ORDER,
@@ -1324,6 +1400,7 @@
       const [recFreq, setRecFreq] = useState('Mensual');
 
       const fileInputRef = useRef(null);
+      const blurClass = state.privacyMode ? 'privacy-blur' : '';
 
       useEffect(() => {
         try {
@@ -1358,6 +1435,20 @@
           .sort((a, b) => b.date.localeCompare(a.date));
       }, [state.transactions, selectedMonth]);
 
+      const prevMonthKey = useMemo(() => shiftMonthKey(selectedMonth, -1), [selectedMonth]);
+
+      const prevMonthStats = useMemo(() => {
+        let income = 0;
+        let expense = 0;
+        state.transactions.forEach((tx) => {
+          if (tx.date.startsWith(prevMonthKey)) {
+            if (tx.type === 'income') income += tx.amount;
+            else expense += tx.amount;
+          }
+        });
+        return { income, expense };
+      }, [state.transactions, prevMonthKey]);
+
       const monthExpenses = useMemo(() => {
         return monthTransactions.filter((tx) => tx.type === 'expense');
       }, [monthTransactions]);
@@ -1380,6 +1471,13 @@
         const savingsRate = income > 0 ? ((balance / income) * 100).toFixed(1) : '0.0';
         const budgetUsedPct = state.globalBudget > 0 ? ((expense / state.globalBudget) * 100).toFixed(1) : '0.0';
 
+        const incomeDeltaPct = prevMonthStats.income > 0
+          ? (((income - prevMonthStats.income) / prevMonthStats.income) * 100).toFixed(0)
+          : null;
+        const expenseDeltaPct = prevMonthStats.expense > 0
+          ? (((expense - prevMonthStats.expense) / prevMonthStats.expense) * 100).toFixed(0)
+          : null;
+
         const categoryBreakdown = Object.entries(byCategory)
           .map(([catId, amount]) => {
             const cat = categoryMap[catId] || { id: catId, name: 'Sin categoría', color: '#94a3b8', icon: '📌' };
@@ -1387,8 +1485,46 @@
           })
           .sort((a, b) => b.amount - a.amount);
 
-        return { income, expense, balance, savingsRate, budgetUsedPct, categoryBreakdown, byCategory };
-      }, [monthTransactions, state.globalBudget, categoryMap]);
+        return {
+          income,
+          expense,
+          balance,
+          savingsRate,
+          budgetUsedPct,
+          incomeDeltaPct,
+          expenseDeltaPct,
+          categoryBreakdown,
+          byCategory,
+        };
+      }, [monthTransactions, prevMonthStats, state.globalBudget, categoryMap]);
+
+      // Saldos históricos acumulados por cuenta / medio de pago
+      const accountBalances = useMemo(() => {
+        const balances = {};
+        let totalLiquidity = 0;
+
+        state.transactions.forEach((tx) => {
+          const pm = tx.paymentMethod || 'Cuenta Corriente';
+          const delta = tx.type === 'income' ? tx.amount : -tx.amount;
+          balances[pm] = (balances[pm] || 0) + delta;
+          totalLiquidity += delta;
+        });
+
+        const list = Object.entries(balances)
+          .map(([name, amount]) => ({
+            name,
+            amount,
+            icon: ACCOUNT_ICONS[name] || '💳',
+          }))
+          .sort((a, b) => b.amount - a.amount);
+
+        return { list, totalLiquidity };
+      }, [state.transactions]);
+
+      const pacingInfo = useMemo(
+        () => calculateBudgetPacing(selectedMonth, state.globalBudget, dashboardStats.expense),
+        [selectedMonth, state.globalBudget, dashboardStats.expense]
+      );
 
       const filteredTransactions = useMemo(() => {
         return state.transactions
@@ -1704,16 +1840,17 @@
             >
               {reorderControls}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-sky-100">Balance Neto</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/25 flex-shrink-0">
+                <span className="text-xs font-semibold text-sky-100">Flujo Neto del Mes</span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/25 flex-shrink-0 tabular-nums">
                   Ahorro {dashboardStats.savingsRate}%
                 </span>
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight truncate">
+              <div className={`text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight truncate tabular-nums ${blurClass}`}>
                 {formatMoney(dashboardStats.balance, state.currency, true)}
               </div>
-              <div className="text-[11px] text-sky-100/85 mt-2">
-                Ingresos menos gastos del período
+              <div className="text-[11px] text-sky-100/85 mt-2 flex items-center justify-between">
+                <span>Liquidez total acumulada:</span>
+                <span className={`font-bold tabular-nums ${blurClass}`}>{formatMoney(accountBalances.totalLiquidity, state.currency)}</span>
               </div>
             </div>
           );
@@ -1733,11 +1870,16 @@
                   ↗
                 </span>
               </div>
-              <div className="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2 tracking-tight truncate">
+              <div className={`text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2 tracking-tight truncate tabular-nums ${blurClass}`}>
                 +{formatMoney(dashboardStats.income, state.currency)}
               </div>
-              <div className="text-[11px] text-slate-400 mt-2">
-                {monthTransactions.filter((t) => t.type === 'income').length} entradas
+              <div className="text-[11px] text-slate-400 mt-2 flex items-center justify-between">
+                <span>{monthTransactions.filter((t) => t.type === 'income').length} entradas</span>
+                {dashboardStats.incomeDeltaPct !== null && (
+                  <span className={`font-bold tabular-nums ${Number(dashboardStats.incomeDeltaPct) >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
+                    {Number(dashboardStats.incomeDeltaPct) >= 0 ? '+' : ''}{dashboardStats.incomeDeltaPct}% vs ant.
+                  </span>
+                )}
               </div>
             </div>
           );
@@ -1757,11 +1899,16 @@
                   ↘
                 </span>
               </div>
-              <div className="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-2 tracking-tight truncate">
+              <div className={`text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-2 tracking-tight truncate tabular-nums ${blurClass}`}>
                 −{formatMoney(dashboardStats.expense, state.currency)}
               </div>
-              <div className="text-[11px] text-slate-400 mt-2">
-                {monthTransactions.filter((t) => t.type === 'expense').length} salidas
+              <div className="text-[11px] text-slate-400 mt-2 flex items-center justify-between">
+                <span>{monthTransactions.filter((t) => t.type === 'expense').length} salidas</span>
+                {dashboardStats.expenseDeltaPct !== null && (
+                  <span className={`font-bold tabular-nums ${Number(dashboardStats.expenseDeltaPct) <= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
+                    {Number(dashboardStats.expenseDeltaPct) > 0 ? '+' : ''}{dashboardStats.expenseDeltaPct}% vs ant.
+                  </span>
+                )}
               </div>
             </div>
           );
@@ -1776,7 +1923,7 @@
             {reorderControls}
             <div className="flex justify-between items-center gap-1">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">Presupuesto</span>
-              <span className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full flex-shrink-0 ${
+              <span className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full flex-shrink-0 tabular-nums ${
                 Number(dashboardStats.budgetUsedPct) >= 100
                   ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/25'
                   : Number(dashboardStats.budgetUsedPct) >= 80
@@ -1786,7 +1933,7 @@
                 {dashboardStats.budgetUsedPct}%
               </span>
             </div>
-            <div className="text-lg sm:text-xl font-extrabold mt-2 tracking-tight truncate">
+            <div className={`text-lg sm:text-xl font-extrabold mt-2 tracking-tight truncate tabular-nums ${blurClass}`}>
               {formatMoney(state.globalBudget, state.currency)}
             </div>
             <div className="w-full h-2.5 bg-slate-900/10 dark:bg-white/10 rounded-full mt-2.5 overflow-hidden p-0.5">
@@ -1870,8 +2017,72 @@
               className={`${isHidden ? 'opacity-45' : ''} ${editDashboardLayout ? 'p-3 rounded-3xl border border-dashed border-blue-500/40' : ''}`}
             >
               {sectionHeader}
-              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
                 {state.kpiOrder.map((kpiKey, kIdx) => renderKpiCard(kpiKey, kIdx))}
+              </div>
+            </section>
+          );
+        }
+
+        if (sectionId === 'accounts') {
+          return (
+            <section
+              key="accounts"
+              {...sectionDragProps}
+              className={`${isHidden ? 'opacity-45' : ''} ${editDashboardLayout ? 'p-3 rounded-3xl border border-dashed border-blue-500/40' : ''}`}
+            >
+              {sectionHeader}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                {/* Tarjeta Ritmo Diario Permitido (Safe-to-Spend) */}
+                <div className="apple-surface p-4 sm:p-5 rounded-3xl flex flex-col justify-between">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Ritmo Diario Sugerido</span>
+                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                      pacingInfo.isOver
+                        ? 'bg-rose-500/15 text-rose-500'
+                        : 'bg-blue-500/15 text-blue-600 dark:text-sky-300'
+                    }`}>
+                      {pacingInfo.remainingDays} días rest.
+                    </span>
+                  </div>
+                  <div className="my-2">
+                    <div className={`text-2xl font-extrabold tracking-tight tabular-nums ${pacingInfo.isOver ? 'text-rose-500' : 'text-slate-900 dark:text-white'} ${blurClass}`}>
+                      {pacingInfo.isOver ? 'Presupuesto excedido' : `${formatMoney(pacingInfo.safeDailySpend, state.currency)} / día`}
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+                      {pacingInfo.isOver
+                        ? `Exceso acumulado: ${formatMoney(Math.abs(pacingInfo.remainingBudget), state.currency)}`
+                        : `Disponible del techo mensual: ${formatMoney(pacingInfo.remainingBudget, state.currency)}`}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Desglose de Liquidez por Cuenta */}
+                <div className="lg:col-span-2 apple-surface p-4 sm:p-5 rounded-3xl">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Distribución por Cuenta / Medio</span>
+                    <span className={`text-xs font-extrabold text-blue-600 dark:text-sky-300 tabular-nums ${blurClass}`}>
+                      Total: {formatMoney(accountBalances.totalLiquidity, state.currency)}
+                    </span>
+                  </div>
+                  {accountBalances.list.length === 0 ? (
+                    <p className="text-xs text-slate-400 py-2">Registra movimientos para ver el saldo acumulado por cuenta.</p>
+                  ) : (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                      {accountBalances.list.map((acc) => (
+                        <div key={acc.name} className="apple-pill p-3 rounded-2xl">
+                          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                            <span>{acc.icon}</span>
+                            <span className="truncate">{acc.name}</span>
+                          </div>
+                          <div className={`text-sm font-extrabold mt-1 tabular-nums truncate ${acc.amount >= 0 ? 'text-slate-900 dark:text-white' : 'text-rose-500'} ${blurClass}`}>
+                            {formatMoney(acc.amount, state.currency, acc.amount < 0)}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </section>
           );
@@ -1895,6 +2106,7 @@
                     items={dashboardStats.categoryBreakdown}
                     total={dashboardStats.expense}
                     currency={state.currency}
+                    privacyMode={state.privacyMode}
                   />
                 </div>
 
@@ -1905,6 +2117,7 @@
                     transactions={state.transactions}
                     monthKey={selectedMonth}
                     currency={state.currency}
+                    privacyMode={state.privacyMode}
                   />
                 </div>
               </div>
@@ -1941,7 +2154,7 @@
                         <div key={cat.id} className="apple-pill p-3 rounded-2xl">
                           <div className="flex justify-between gap-2 text-xs mb-1.5">
                             <span className="font-bold truncate">{cat.icon} {cat.name}</span>
-                            <span className={`flex-shrink-0 ${pct >= 100 ? 'text-rose-500 font-extrabold' : pct >= 80 ? 'text-amber-500 font-bold' : 'text-slate-500 dark:text-slate-400 font-medium'}`}>
+                            <span className={`flex-shrink-0 tabular-nums ${blurClass} ${pct >= 100 ? 'text-rose-500 font-extrabold' : pct >= 80 ? 'text-amber-500 font-bold' : 'text-slate-500 dark:text-slate-400 font-medium'}`}>
                               {formatMoney(spent, state.currency)} / {formatMoney(cat.budget, state.currency)}
                             </span>
                           </div>
@@ -1976,7 +2189,7 @@
 
                 {monthTransactions.length === 0 ? (
                   <div className="text-center py-10 text-slate-400 text-sm">
-                    No hay movimientos en {selectedMonth}. Toca <strong>+ Nuevo</strong> para comenzar.
+                    No hay movimientos en {formatMonthHuman(selectedMonth)}. Toca <strong>+ Nuevo</strong> para comenzar.
                   </div>
                 ) : (
                   <div className="space-y-2.5">
@@ -1998,12 +2211,12 @@
                             <div className="min-w-0">
                               <div className="text-sm font-bold truncate">{tx.description}</div>
                               <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                                {cat.name} · {formatDateHuman(tx.date)}
+                                {cat.name} · {tx.paymentMethod} · {formatDateHuman(tx.date)}
                               </div>
                             </div>
                           </div>
                           <div className="flex items-center gap-2 flex-shrink-0">
-                            <span className={`text-sm font-extrabold ${
+                            <span className={`text-sm font-extrabold tabular-nums ${blurClass} ${
                               tx.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                             }`}>
                               {tx.type === 'income' ? '+' : '−'}{formatMoney(tx.amount, state.currency)}
@@ -2076,6 +2289,16 @@
 
               {/* Controles rápidos */}
               <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+                <button
+                  onClick={() => setState((prev) => ({ ...prev, privacyMode: !prev.privacyMode }))}
+                  title={state.privacyMode ? 'Mostrar montos' : 'Ocultar montos (Modo Privacidad)'}
+                  className={`apple-pill w-9 h-9 rounded-xl flex items-center justify-center text-sm ${
+                    state.privacyMode ? '!bg-blue-600 text-white' : ''
+                  }`}
+                >
+                  {state.privacyMode ? '🙈' : '👁️'}
+                </button>
+
                 <select
                   aria-label="Moneda"
                   value={state.currency}
@@ -2135,7 +2358,7 @@
                   <div>
                     <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">Resumen Financiero</h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Panorama en tiempo real para <span className="font-bold text-blue-600 dark:text-sky-400">{selectedMonth}</span>
+                      Panorama en tiempo real para <span className="font-bold text-blue-600 dark:text-sky-400">{formatMonthHuman(selectedMonth)}</span>
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -2159,14 +2382,30 @@
                       </button>
                     )}
 
-                    <div className="apple-pill flex items-center gap-2 px-3 py-1.5 rounded-2xl">
-                      <span className="text-xs font-bold text-slate-400">Mes:</span>
+                    {/* Selector de mes con navegación rápida */}
+                    <div className="apple-pill flex items-center gap-1 px-2 py-1 rounded-2xl">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedMonth((m) => shiftMonthKey(m, -1))}
+                        className="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold hover:bg-slate-900/5 dark:hover:bg-white/10"
+                        title="Mes anterior"
+                      >
+                        ‹
+                      </button>
                       <input
                         type="month"
                         value={selectedMonth}
                         onChange={(e) => setSelectedMonth(e.target.value)}
-                        className="text-xs font-bold bg-transparent outline-none cursor-pointer"
+                        className="text-xs font-bold bg-transparent outline-none cursor-pointer px-1"
                       />
+                      <button
+                        type="button"
+                        onClick={() => setSelectedMonth((m) => shiftMonthKey(m, 1))}
+                        className="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold hover:bg-slate-900/5 dark:hover:bg-white/10"
+                        title="Mes siguiente"
+                      >
+                        ›
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -2190,7 +2429,7 @@
                       Totales calculados sobre {filteredTransactions.length} resultados
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold">
+                  <div className={`flex flex-wrap gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold tabular-nums ${blurClass}`}>
                     <span className="apple-pill px-3 py-1.5 rounded-2xl text-emerald-600 dark:text-emerald-400">
                       +{formatMoney(filteredTotals.income, state.currency)}
                     </span>
@@ -2307,7 +2546,7 @@
                                   </div>
                                 </div>
                               </div>
-                              <span className={`text-sm font-extrabold flex-shrink-0 ${
+                              <span className={`text-sm font-extrabold flex-shrink-0 tabular-nums ${blurClass} ${
                                 tx.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                               }`}>
                                 {tx.type === 'income' ? '+' : '−'}{formatMoney(tx.amount, state.currency)}
@@ -2392,7 +2631,7 @@
                                   <td className="py-3.5 px-4 whitespace-nowrap text-xs text-slate-500 dark:text-slate-400">
                                     {tx.paymentMethod}
                                   </td>
-                                  <td className={`py-3.5 px-4 whitespace-nowrap text-right font-extrabold ${
+                                  <td className={`py-3.5 px-4 whitespace-nowrap text-right font-extrabold tabular-nums ${blurClass} ${
                                     tx.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                                   }`}>
                                     {tx.type === 'income' ? '+' : '−'}{formatMoney(tx.amount, state.currency)}
@@ -2429,7 +2668,7 @@
                   <div>
                     <h2 className="text-base sm:text-lg font-extrabold">Presupuesto Mensual Global</h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Define tu techo total de gastos mensuales para recibir alertas en el panel.
+                      Define tu techo total de gastos mensuales para recibir alertas en el panel y ritmo diario.
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -2451,7 +2690,7 @@
                         min="0"
                         value={state.globalBudget}
                         onChange={(e) => setState((prev) => ({ ...prev, globalBudget: Math.max(0, Number(e.target.value) || 0) }))}
-                        className="w-32 sm:w-36 bg-transparent text-base font-extrabold text-right outline-none"
+                        className="w-32 sm:w-36 bg-transparent text-base font-extrabold text-right tabular-nums outline-none"
                       />
                     </div>
                   </div>
@@ -2600,20 +2839,20 @@
                         {cat.type !== 'income' && (
                           <>
                             <div className="flex items-center justify-between text-xs gap-2">
-                              <span className="text-slate-500 dark:text-slate-400 font-medium">Límite ({selectedMonth}):</span>
+                              <span className="text-slate-500 dark:text-slate-400 font-medium">Límite ({formatMonthHuman(selectedMonth)}):</span>
                               <input
                                 type="number"
                                 inputMode="decimal"
                                 min="0"
                                 value={cat.budget}
                                 onChange={(e) => handleUpdateCategoryBudget(cat.id, e.target.value)}
-                                className="w-32 px-3 py-1.5 text-base sm:text-xs text-right font-bold rounded-xl glass-input outline-none"
+                                className="w-32 px-3 py-1.5 text-base sm:text-xs text-right font-bold tabular-nums rounded-xl glass-input outline-none"
                               />
                             </div>
                             {cat.budget > 0 && (
                               <div>
-                                <div className="flex justify-between text-[11px] mb-1.5">
-                                  <span className="font-medium">Gastado: {formatMoney(spent, state.currency)}</span>
+                                <div className="flex justify-between text-[11px] mb-1.5 tabular-nums">
+                                  <span className={`font-medium ${blurClass}`}>Gastado: {formatMoney(spent, state.currency)}</span>
                                   <span className={pct >= 100 ? 'text-rose-500 font-extrabold' : pct >= 80 ? 'text-amber-500 font-bold' : 'text-slate-400'}>
                                     {pct}% {pct >= 100 ? '(Excedido)' : pct >= 80 ? '(Alerta)' : ''}
                                   </span>
@@ -2652,6 +2891,7 @@
                 categories={state.categories}
                 currentBalance={dashboardStats.balance}
                 monthExpenses={monthExpenses}
+                privacyMode={state.privacyMode}
                 onToast={showToast}
               />
             )}
@@ -2729,7 +2969,7 @@
                               </div>
                             </div>
                             <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2">
-                              <span className={`text-sm font-extrabold mr-auto sm:mr-1 ${rec.type === 'income' ? 'text-emerald-500' : 'text-rose-500'}`}>
+                              <span className={`text-sm font-extrabold mr-auto sm:mr-1 tabular-nums ${blurClass} ${rec.type === 'income' ? 'text-emerald-500' : 'text-rose-500'}`}>
                                 {rec.type === 'income' ? '+' : '−'}{formatMoney(rec.amount, state.currency)}
                               </span>
                               <button
@@ -2799,7 +3039,7 @@
                       onClick={handleResetAll}
                       className="apple-pill px-4 py-2.5 sm:py-2 text-xs font-bold rounded-xl text-rose-600 dark:text-rose-300 text-center"
                     >
-                      🗑️ Borrar todos los datos
+                      🗑️ Borrar todos los datos (Empezar en cero)
                     </button>
                   </div>
                 </div>
