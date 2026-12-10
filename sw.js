@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fineglass-v2';
+const CACHE_NAME = 'fineglass-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
